@@ -1,0 +1,28 @@
+import { demoTasks, variantNumber, variantTasks } from "./data.js";
+import * as service from "./task-service.js";
+const show = (label, tasks) => { console.log(`\n${label}`); console.table(tasks); console.log("Сводка:", service.getTaskStats(tasks)); };
+function apply(state, result, label) { if (!result.ok) { console.log(`${label}: отказ — ${result.error}`); return state; } show(label, result.tasks); return result.tasks; }
+console.log("ПР2. Функции, объекты, массивы и организация кода");
+console.log("Общий набор");
+let currentTasks = demoTasks;
+show("Исходные задачи", currentTasks);
+console.log("Поиск id=4:", service.findTaskById(currentTasks, 4));
+console.log("Ожидающие:", service.getPendingTasks(currentTasks));
+console.log("Названия:", service.getTaskTitles(currentTasks));
+currentTasks = apply(currentTasks, service.addTask(currentTasks, 20, "Проверить итоговый сценарий", "high"), "Добавление");
+currentTasks = apply(currentTasks, service.setTaskCompleted(currentTasks, 4, true), "Изменение статуса");
+currentTasks = apply(currentTasks, service.renameTask(currentTasks, 7, "Проверить методы массивов JavaScript"), "Переименование");
+currentTasks = apply(currentTasks, service.removeTask(currentTasks, 1), "Удаление");
+const beforeError = structuredClone(currentTasks);
+const failed = service.addTask(currentTasks, 20, "Дубликат", "medium");
+console.log("Проверка ошибки:", failed);
+console.log("Состояние не изменилось:", JSON.stringify(beforeError) === JSON.stringify(currentTasks));
+console.log("\nИндивидуальный вариант", variantNumber, "— подготовка семинара");
+let variantState = variantTasks;
+show("Исходный вариант", variantState);
+variantState = apply(variantState, service.addTask(variantState, 80, "Подготовить раздаточные материалы", "high"), "Добавление id=80");
+variantState = apply(variantState, service.setTaskCompleted(variantState, 11, true), "Выполнение id=11");
+variantState = apply(variantState, service.renameTask(variantState, 23, "Составить подробный план семинара"), "Переименование id=23");
+variantState = apply(variantState, service.removeTask(variantState, 37), "Удаление id=37");
+console.log("Повторное добавление:", service.addTask(variantState, 80, "Повтор", "high"));
+console.log("Исходный variantTasks сохранён:", variantTasks.length === 6 && variantTasks[2].id === 37);

@@ -1,0 +1,2 @@
+export function selectTasks(tasks,filters={}){return tasks.filter(t=>(filters.completed===null||filters.completed===undefined||t.completed===filters.completed)&&(filters.priority===null||filters.priority===undefined||t.priority===filters.priority)&&(filters.categoryId===null||filters.categoryId===undefined||t.categoryId===filters.categoryId)&&(!filters.q||t.title.toLowerCase().includes(filters.q.toLowerCase())));}
+export function findTask(tasks,id){return tasks.find(t=>t.id===id)??null;}
